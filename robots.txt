@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ccvan24.com/sitemap.xml

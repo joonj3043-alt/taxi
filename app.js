@@ -3,7 +3,7 @@ const serviceInfo={"airport": ["공항 픽업·샌딩", "✈", "공항 이동 �
 function serviceOpen(k){return state.services?.[k]===true}
 function settingRow(k,label){const on=serviceOpen(k);return `<div class="driver-service"><b id="setting-${k}">${label}</b><div class="service-switch-control"><span class="switch-status" aria-hidden="true">${on?'운영 중':'중지'}</span><button class="service-switch" type="button" role="switch" aria-checked="${on}" aria-labelledby="setting-${k}" onclick="toggleService('${k}')" ${!state.services||savingService?'disabled':''}><span class="switch-track" aria-hidden="true"></span></button></div></div>`}
 
-function callDriver(){location.href='tel:0332544248'}
+function callDriver(){location.href='tel:01053611822'}
 function textDriver(){location.href='sms:01053611822'}
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3500)}
 async function rpc(name,args={}){if(!db)throw Error('연결 설정이 필요합니다.');const {data,error}=await db.rpc(name,args);if(error)throw Error(error.message);return data}
@@ -23,3 +23,5 @@ initAuth();setInterval(()=>{if(!document.hidden&&!savingService)refresh()},15000
 function goHome(event){if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();const u=new URL(location.href);u.searchParams.delete('driver');u.hash='';const wasDriver=driver;if(u.href!==location.href)history.pushState(null,'',u);driver=false;if(wasDriver)view().then(()=>window.scrollTo({top:0,behavior:'instant'}));else window.scrollTo({top:0,behavior:'instant'});}
 function showFareContact(){const dialog=$('fareContact');if(!dialog.open)dialog.showModal();}
 $('fareContact').addEventListener('click',e=>{if(e.target===$('fareContact')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
+
+if(new URLSearchParams(location.search).get('email')==='1'&&driver)$('emailFallback').hidden=false;

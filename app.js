@@ -7,7 +7,7 @@ let selectedService='airport',savingService=false;
 function serviceOpen(k){return state.services?.[k]===true}
 function modeOpen(v){return state.services?.['mode_'+v]===true}
 function selectService(k,scroll){if(!serviceInfo[k]||!serviceOpen(k))return;selectedService=k;renderServices();renderSlots();if(scroll)$('booking').scrollIntoView({behavior:'smooth'})}
-function settingRow(k,label){return `<div class="driver-service"><b>${label}</b><button type="button" aria-pressed="${serviceOpen(k)}" onclick="toggleService('${k}')" ${!state.services||savingService?'disabled':''}>${serviceOpen(k)?'ON':'OFF'}</button></div>`}
+function settingRow(k,label){const on=serviceOpen(k);return `<div class="driver-service"><b id="setting-${k}">${label}</b><div class="service-switch-control"><span class="switch-status" aria-hidden="true">${on?'운영 중':'중지'}</span><button class="service-switch" type="button" role="switch" aria-checked="${on}" aria-labelledby="setting-${k}" onclick="toggleService('${k}')" ${!state.services||savingService?'disabled':''}><span class="switch-track" aria-hidden="true"></span></button></div></div>`}
 function renderServices(){
  const keys=Object.keys(serviceInfo),visible=keys.filter(serviceOpen);if(!serviceOpen(selectedService))selectedService=visible[0]||'';
  const active=state.accepting&&(modeOpen('now')||modeOpen('later'));

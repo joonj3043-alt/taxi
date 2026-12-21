@@ -50,10 +50,10 @@ function renderDriverEmail(current,message=''){
   const verified=current.confirmed&&(!pending||current.email===pending);
   if(verified)requestedEmail='';
   $('driverEmailRequest').classList.toggle('hidden',!current.kakao||!!current.email||verified);
-  $('driverPasswordForm').classList.toggle('hidden',!current.kakao||!verified);
+  $('driverPasswordForm').classList.toggle('hidden',!verified);
   if(pending&&!current.email)$('driverEmailAddress').value=pending;
-  emailStatus(message||(!current.kakao?'카카오 연결 계정에서만 새 이메일을 등록할 수 있습니다.':verified?
-    current.email+' · 이메일 인증 완료':pending?'인증 대기 중: '+pending+'. 받은 메일의 인증 링크를 누른 뒤 인증 상태를 확인하세요. 메일 주소가 잘못되었다면 새 주소로 변경하여 다시 요청하세요.':
+  emailStatus(message||(verified?
+    current.email+' · 이메일 인증 완료':!current.kakao?'인증된 관리자 이메일로 로그인해 주세요.':pending?'인증 대기 중: '+pending+'. 받은 메일의 인증 링크를 누른 뒤 인증 상태를 확인하세요. 메일 주소가 잘못되었다면 새 주소로 변경하여 다시 요청하세요.':
     current.email?'이메일 인증을 확인한 뒤 다시 로그인해 주세요.':'연결할 이메일을 입력하고 인증 메일을 보내세요.'));
 }
 async function refreshDriverEmail(expectedUid){

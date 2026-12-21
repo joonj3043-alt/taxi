@@ -36,7 +36,7 @@
     async function setPassword(password, confirmation, uid, email) {
       if (!uid || !email) throw Error("계정 및 이메일을 먼저 확인해 주세요.");
       const user = await requireAdmin(uid), current = state(user);
-      if (!current.kakao || !current.confirmed || current.email !== normalize(email)) throw Error("기존 계정의 이메일 인증을 먼저 완료해 주세요.");
+      if (!current.confirmed || current.email !== normalize(email)) throw Error("기존 계정의 이메일 인증을 먼저 완료해 주세요.");
       if (typeof password !== "string" || password.length < 12 || new TextEncoder().encode(password).length > 72 || password !== confirmation)
         throw Error("12자 이상(UTF-8 72바이트 이하)으로 입력하고 비밀번호를 동일하게 확인해 주세요.");
       const {user:updated} = unwrap(await client.auth.updateUser({password}));
